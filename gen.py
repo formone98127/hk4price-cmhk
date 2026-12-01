@@ -25,6 +25,13 @@ def per_gb(p):
         return None
     return p['monthlyFee'] / g
 
+def strip_label(text, *labels):
+    t = text or ''
+    for l in labels:
+        if t.startswith(l):
+            t = t[len(l):].lstrip()
+    return t
+
 def esc(s):
     return html.escape(s or '')
 
@@ -44,8 +51,8 @@ def card(p):
         </div>
       </header>
       <dl class="spec">
-        <div><dt>本地數據</dt><dd>{esc(p.get('dataLocal',''))}</dd></div>
-        <div><dt>內地澳門</dt><dd>{esc(p.get('dataGba',''))}</dd></div>
+        <div><dt>本地數據</dt><dd>{esc(strip_label(p.get('dataLocal',''), '本地數據', '中港共用數據'))}</dd></div>
+        <div><dt>內地澳門</dt><dd>{esc(strip_label(p.get('dataGba',''), '內地澳門'))}</dd></div>
         <div><dt>通話</dt><dd>{esc(p.get('voiceMins',''))}</dd></div>
       </dl>
       <ul class="hl">
